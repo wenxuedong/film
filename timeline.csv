@@ -1,0 +1,11 @@
+scene,start_seconds,end_seconds,chapter
+opening,0,22,动力保障支撑生产
+question,22,42,提出安全管理问题
+grid,42,68,全员安全责任网格
+risk,68,88,动力检修班责任与风险
+method,88,118,1制3单2卡1会1红线总览及1制
+lists,118,147,3单责任履职与风险清单
+cards,147,187,2卡标准化作业卡与事故卡
+meeting,187,209,1会班前会与AI听记
+redline,209,224,1红线安全底线
+ending,224,261,总结责任到岗守护到人

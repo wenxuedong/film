@@ -1,36 +1,21 @@
 {
-  "name": "VideoProjects",
+  "name": "factory-service-safety-film",
   "version": "1.0.0",
-  "description": "My Remotion video",
-  "repository": {},
-  "license": "UNLICENSED",
-  "engines": {
-    "node": "^20.19.0 || ^22.13.0 || >=24"
-  },
   "private": true,
+  "scripts": {
+    "start": "remotion studio src/index.ts",
+    "render": "remotion render src/index.ts FactoryServiceFilm out/FactoryServiceFilm.mp4",
+    "render:preview": "remotion render src/index.ts FactoryServiceFilm out/preview.mp4 --frames=0-449"
+  },
   "dependencies": {
-    "@remotion/cli": "4.0.552",
-    "@remotion/zod-types": "4.0.552",
-    "react": "19.3.1",
-    "react-dom": "19.3.1",
-    "remotion": "4.0.552",
-    "zod": "4.6.7"
+    "@remotion/cli": "^4.0.0",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "remotion": "^4.0.0"
   },
   "devDependencies": {
-    "@remotion/eslint-config-flat": "4.0.552",
-    "@types/react": "19.3.0",
-    "@types/web": "0.0.166",
-    "eslint": "10.15.0",
-    "prettier": "3.8.1",
-    "typescript": "5.9.3"
-  },
-  "scripts": {
-    "dev": "remotion studio",
-    "build": "remotion bundle",
-    "upgrade": "remotion upgrade",
-    "lint": "eslint src && tsc"
-  },
-  "allowScripts": {
-    "esbuild": false
+    "@types/react": "^18.2.0",
+    "@types/react-dom": "^18.2.0",
+    "typescript": "^5.3.3"
   }
 }
