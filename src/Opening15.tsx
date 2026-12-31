@@ -581,28 +581,109 @@ function GridResponsibilityScene() {
      </g>
     })}
    </g>
-   {/* 44s–49s: the four dimensions connect into one factory-wide grid */}
-   <g opacity={network}>
-    <rect x="235" y="255" width="1450" height="600" rx="22" fill="rgba(4,18,32,.70)" stroke="#3e9dbb" strokeWidth="3"/>
-    <text x="285" y="310" fill="#a9d7e7" fontSize="21" letterSpacing="4">INTEGRATED GRID NETWORK</text>
-    {Array.from({length:4},(_,r)=>Array.from({length:7},(_,c)=>{
-     const x=285+c*190,y=350+r*105;
-     const colors=["#38d5ed","#4e9cff","#62dfc0","#ffad54"];
-     const active=.35+.6*Math.abs(Math.sin(f/11+r*.8+c*.55));
-     return <g key={`${r}-${c}`}>
-      <rect x={x} y={y} width="145" height="68" rx="8" fill="#0a2a40" stroke={colors[r]} strokeWidth="2" opacity=".94"/>
-      <path d={`M${x+18} ${y+23}H${x+125}M${x+18} ${y+45}H${x+92}`} stroke={colors[r]} strokeWidth="3" opacity={active}/>
-      <circle cx={x+123} cy={y+15} r="5" fill={colors[r]} opacity={active} filter="url(#gridPillarGlow)"/>
+
+  </svg>
+ </AbsoluteFill>;
+}
+
+
+function MaintenanceScopeRiskScene() {
+ const f=useCurrentFrame();
+ const hierarchy=fade(f,0,16,120,138);
+ const station=fade(f,125,145,270,290);
+ const risks=ease(f,280,315);
+ const pulse=.5+.5*Math.sin(f/6);
+ const dash=-f*4.2;
+ const cyan="#38d5ed", blue="#4e9cff", mint="#62dfc0", amber="#ffad54";
+ return <AbsoluteFill>
+  <FactoryBackdrop/>
+  <div style={{position:"absolute",inset:0,background:"linear-gradient(110deg,rgba(2,11,22,.22),rgba(3,12,24,.58))"}}/>
+  <Header/>
+  <svg viewBox="0 0 1920 1080" style={{position:"absolute",inset:0,width:"100%",height:"100%"}}>
+   <defs>
+    <linearGradient id="scopePanel" x1="0" y1="0" x2="0" y2="1">
+     <stop stopColor="#174967"/><stop offset="1" stopColor="#071a2b"/>
+    </linearGradient>
+    <filter id="scopeGlow"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+   </defs>
+   {/* 48s–52s: responsibility is transmitted level by level */}
+   <g opacity={hierarchy}>
+    <text x="960" y="160" textAnchor="middle" fill="#effaff" fontSize="42" fontWeight="800" letterSpacing="4">层层压实 · 责任到岗</text>
+    <text x="960" y="205" textAnchor="middle" fill="#8fb8c9" fontSize="19" letterSpacing="5">RESPONSIBILITY CASCADE</text>
+    <path d="M960 320V770" stroke="#55d9ee" strokeWidth="4" strokeDasharray="10 12" strokeDashoffset={dash} filter="url(#scopeGlow)"/>
+    {[
+     {label:"科级",sub:"统筹部署",c:cyan},
+     {label:"专业组",sub:"专业管理",c:blue},
+     {label:"专业工程师",sub:"技术把关",c:mint},
+     {label:"班组",sub:"现场落实",c:amber},
+    ].map((item,i)=>{
+     const p=ease(f,12+i*13,34+i*13);
+     const y=290+i*155;
+     return <g key={item.label} opacity={p} transform={`translate(960 ${y})`}>
+      <rect x="-340" y="-48" width="680" height="96" rx="14" fill="url(#scopePanel)" stroke={item.c} strokeWidth="3"/>
+      <circle cx="-275" cy="0" r="23" fill="#061a2b" stroke={item.c} strokeWidth="3"/>
+      <path d="M-286 0L-277 10L-260 -12" stroke="#e7fcff" strokeWidth="4" fill="none" strokeLinecap="round"/>
+      <text x="-225" y="11" fill="#f0fbff" fontSize="31" fontWeight="800" letterSpacing="3">{item.label}</text>
+      <text x="285" y="8" textAnchor="end" fill="#b5d4df" fontSize="22" letterSpacing="2">{item.sub}</text>
+      <path d="M-70 62H70" stroke={item.c} strokeWidth="2" opacity=".55"/>
      </g>
-    }))}
-    <g fill="none" stroke="#69e1f2" strokeWidth="2" strokeDasharray="8 12" strokeDashoffset={dash} opacity=".65">
-     {[0,1,2,3].map(r=><path key={r} d={`M300 ${390+r*105}H1610`}/>)}
-     {[0,1,2,3,4,5,6].map(c=><path key={c} d={`M${350+c*190} 360V735`}/>)}
+    })}
+    <g opacity={ease(f,88,110)}>
+     <rect x="610" y="930" width="700" height="66" rx="10" fill="#08243a" stroke="#4dcfe8" strokeWidth="2"/>
+     <text x="960" y="972" textAnchor="middle" fill="#e7faff" fontSize="25" letterSpacing="4">从科级到班组 · 层层压实到岗位</text>
     </g>
-    <circle cx={300+((f*5)%1300)} cy={390+(Math.floor(f/20)%4)*105} r="9" fill="#e9fdff" filter="url(#gridPillarGlow)"/>
-    <g opacity={ease(f,280,315)}>
-     <rect x="555" y="875" width="810" height="76" rx="12" fill="#08243a" stroke="#4dcfe8" strokeWidth="2"/>
-     <text x="960" y="923" textAnchor="middle" fill="#e7faff" fontSize="29" letterSpacing="4">全员有责 · 全域覆盖 · 全链贯穿 · 全时管控</text>
+   </g>
+   {/* 52s–57s: maintenance team responsibility across fourteen station houses */}
+   <g opacity={station}>
+    <text x="960" y="155" textAnchor="middle" fill="#effaff" fontSize="42" fontWeight="800" letterSpacing="4">动力检修班 · 负责 14 座站房</text>
+    <text x="960" y="200" textAnchor="middle" fill="#8fb8c9" fontSize="19" letterSpacing="5">EQUIPMENT MAINTENANCE & SERVICE</text>
+    <rect x="205" y="260" width="1510" height="610" rx="20" fill="rgba(5,22,37,.76)" stroke="#3d9dbb" strokeWidth="3"/>
+    <text x="255" y="315" fill="#a9d7e7" fontSize="21" letterSpacing="4">14 UTILITY STATIONS</text>
+    {Array.from({length:14},(_,i)=>{
+     const col=i%7,row=Math.floor(i/7);
+     const x=260+col*202,y=360+row*220;
+     const c=[cyan,blue,mint,amber][i%4];
+     const p=ease(f,145+i*5,165+i*5);
+     return <g key={i} opacity={p} transform={`translate(${x} ${y})`}>
+      <rect width="165" height="165" rx="12" fill="url(#scopePanel)" stroke={c} strokeWidth="2.5"/>
+      <path d="M22 125V65H55V45H112V65H143V125Z" fill="#0b3048" stroke={c} strokeWidth="2"/>
+      <path d="M35 125V88H60V125M72 125V75H96V125M108 125V94H130V125" fill="#123e58" stroke="#4b9fba" strokeWidth="1.5"/>
+      <circle cx="82" cy="35" r="7" fill={c} filter="url(#scopeGlow)"/>
+      <text x="82" y="153" textAnchor="middle" fill="#e8faff" fontSize="19" letterSpacing="1">站房 {String(i+1).padStart(2,"0")}</text>
+     </g>
+    })}
+    <g opacity={.65+.3*pulse}>
+     <path d="M260 820H1660" stroke="#55d9ee" strokeWidth="2" strokeDasharray="10 15" strokeDashoffset={dash}/>
+     <circle cx={270+((f*8)%1370)} cy="820" r="7" fill="#e5fdff" filter="url(#scopeGlow)"/>
+    </g>
+   </g>
+   {/* 57s–66s: introduce the principal occupational and equipment risks */}
+   <g opacity={risks}>
+    <text x="960" y="155" textAnchor="middle" fill="#effaff" fontSize="42" fontWeight="800" letterSpacing="4">设备维修维护 · 重点风险识别</text>
+    <text x="960" y="200" textAnchor="middle" fill="#8fb8c9" fontSize="19" letterSpacing="5">KEY RISKS IN MAINTENANCE OPERATIONS</text>
+    {[
+     {x:270,c:cyan,title:"压力容器",sub:"承压设备风险",kind:0},
+     {x:730,c:blue,title:"触电",sub:"电气作业风险",kind:1},
+     {x:1190,c:mint,title:"噪声",sub:"职业健康风险",kind:2},
+     {x:1650,c:amber,title:"物体打击",sub:"现场作业风险",kind:3},
+    ].map((item,i)=>{
+     const p=ease(f,305+i*12,330+i*12);
+     return <g key={item.title} transform={`translate(${item.x} 535) translate(0 ${(1-p)*35})`} opacity={p}>
+      <rect x="-195" y="-190" width="390" height="390" rx="18" fill="url(#scopePanel)" stroke={item.c} strokeWidth="3"/>
+      <circle cy="-75" r="76" fill="#061b2d" stroke={item.c} strokeWidth="3"/>
+      <circle cy="-75" r={60+4*pulse} fill="none" stroke={item.c} strokeWidth="2" strokeDasharray="8 10" strokeDashoffset={dash}/>
+      {item.kind===0?<g fill="none" stroke={item.c} strokeWidth="7"><rect x="-38" y="-130" width="76" height="110" rx="30"/><path d="M-50 -20H50M-25 -140V-125M25 -140V-125"/></g>
+       :item.kind===1?<path d="M8 -140L-35 -68H-2L-18 -10L42 -91H8Z" fill={item.c} stroke="#c9f7ff" strokeWidth="2"/>
+       :item.kind===2?<g fill="none" stroke={item.c} strokeWidth="6" strokeLinecap="round"><path d="M-42 -115Q-70 -75 -42 -35M-10 -130Q-38 -75 -10 -20M22 -115Q-6 -75 22 -35M52 -95Q24 -75 52 -55"/></g>
+       :<g fill="none" stroke={item.c} strokeWidth="7" strokeLinecap="round" strokeLinejoin="round"><path d="M-45 -30L0 -125L45 -30Z"/><path d="M0 -95V-62M0 -48V-45"/></g>}
+      <text y="65" textAnchor="middle" fill="#f0fbff" fontSize="34" fontWeight="800" letterSpacing="3">{item.title}</text>
+      <text y="112" textAnchor="middle" fill="#b3d2df" fontSize="21" letterSpacing="2">{item.sub}</text>
+      <path d="M-100 155H100" stroke={item.c} strokeWidth="3" filter="url(#scopeGlow)"/>
+     </g>
+    })}
+    <g opacity={ease(f,480,515)}>
+     <rect x="550" y="850" width="820" height="76" rx="12" fill="#08243a" stroke="#4dcfe8" strokeWidth="2"/>
+     <text x="960" y="898" textAnchor="middle" fill="#e7faff" fontSize="27" letterSpacing="4">识别风险 · 落实管控 · 保障安全检修</text>
     </g>
    </g>
   </svg>
@@ -624,7 +705,9 @@ export const Opening15:React.FC=()=>{
    {/* 29s–40s: safety production responsibility system; original narration track remains continuous. */}
    <Sequence from={870} durationInFrames={330}><SafetyResponsibilityScene/></Sequence>
    {/* 38s–56s: grid architecture and layered responsibility deployment. */}
-   <Sequence from={1140} durationInFrames={330}><GridResponsibilityScene/></Sequence>
+   <Sequence from={1140} durationInFrames={300}><GridResponsibilityScene/></Sequence>
+   {/* 48s–66s: hierarchy, fourteen station houses, and maintenance risk categories. */}
+   <Sequence from={1440} durationInFrames={540}><MaintenanceScopeRiskScene/></Sequence>
    <Audio src={staticFile("audio/narration.mp3")} volume={1}/>
    <Audio src={staticFile("audio/animation-fx.wav")} volume={0.28}/>
  </AbsoluteFill>

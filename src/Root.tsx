@@ -6,7 +6,7 @@ export const RemotionRoot:React.FC=()=>(
   <Composition
     id="Opening15"
     component={Opening15}
-    durationInFrames={1470}
+    durationInFrames={1980}
     fps={30}
     width={1920}
     height={1080}
